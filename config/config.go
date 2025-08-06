@@ -1,9 +1,10 @@
 package config
 
 import (
-	"github.com/joho/godotenv"
 	"log"
 	"os"
+
+	"github.com/joho/godotenv"
 )
 
 type Config struct {
@@ -19,7 +20,10 @@ type DBConfig struct {
 	Port     string
 }
 type ServerConfig struct {
-	Port string
+	Port             string
+	JWTSecret        string
+	EmailFrom        string
+	EmailAppPassword string
 }
 
 func Load() *Config {
@@ -35,7 +39,10 @@ func Load() *Config {
 			Port:     getEnv("DB_PORT", "5432"),
 		},
 		Server: ServerConfig{
-			Port: getEnv("PORT", "8080"),
+			Port:             getEnv("PORT", "8080"),
+			JWTSecret:        getEnv("JWT_SECRET", "default-secret"),
+			EmailFrom:        getEnv("EMAIL_FROM", ""), // ← New
+			EmailAppPassword: getEnv("EMAIL_APP_PASSWORD", ""),
 		},
 	}
 
